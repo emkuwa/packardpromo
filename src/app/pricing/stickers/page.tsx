@@ -1,3 +1,4 @@
+import { PACKAGING_MOQ_MESSAGE } from "@/lib/packaging";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { defaultMetadata, faqSchema } from "@/lib/seo";
@@ -5,7 +6,7 @@ import StickersContent from "./StickersContent";
 
 export const metadata: Metadata = defaultMetadata(
   "Sticker Printing Price Tanzania | Packard Promo",
-  "Sticker printing prices in Tanzania. From TSh 300 for 50 pieces. Custom shapes, die-cut, transparent options. Branding labels & packaging stickers.",
+  "Standard sticker printing in Tanzania from TSh 300 for 50 pieces. Custom shapes, die-cut and transparent options. " + PACKAGING_MOQ_MESSAGE,
   "/pricing/stickers"
 );
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { PACKAGING_MOQ, PACKAGING_MOQ_MESSAGE } from "@/lib/packaging";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { services } from "@/lib/services";
@@ -22,6 +23,7 @@ export default function MultiStepQuote() {
     phone: "",
     company: "",
     product: "",
+    packagingQty: "",
     industry: "",
     budget: "",
     timeline: "",
@@ -30,15 +32,18 @@ export default function MultiStepQuote() {
 
   const updateForm = (k: string, v: string) => setForm((f) => ({ ...f, [k]: v }));
 
+  const packaging = form.product === "Packaging Printing";
+  const meetsPackagingMoq = !packaging || (Number.isSafeInteger(Number(form.packagingQty)) && Number(form.packagingQty) >= PACKAGING_MOQ);
+
   const canProceed = () => {
     if (step === 1) return form.firstName && form.lastName && form.email && form.phone;
-    if (step === 2) return form.product && form.industry;
+    if (step === 2) return form.product && form.industry && meetsPackagingMoq;
     return true;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (meetsPackagingMoq) setSubmitted(true);
   };
 
   if (submitted) {
@@ -149,6 +154,11 @@ export default function MultiStepQuote() {
                       ))}
                     </select>
                   </div>
+                  {packaging && <div>
+                    <label htmlFor="packaging-quantity" className="block text-white text-xs font-semibold mb-1.5">Quantity *</label>
+                    <input id="packaging-quantity" type="number" min={PACKAGING_MOQ} step={1} required value={form.packagingQty} onChange={(e) => updateForm("packagingQty", e.target.value)} className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm" />
+                    <p className="mt-1 text-xs text-silver-300">{PACKAGING_MOQ_MESSAGE}</p>
+                  </div>}
                   <div>
                     <label className="block text-white text-xs font-semibold mb-1.5">Your Industry *</label>
                     <select required value={form.industry} onChange={(e) => updateForm("industry", e.target.value)} className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-promo-500/50">

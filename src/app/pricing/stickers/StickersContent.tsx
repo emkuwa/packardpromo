@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { PACKAGING_MOQ_MESSAGE } from "@/lib/packaging";
 import Link from "next/link";
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
@@ -35,7 +36,7 @@ export default function StickersContent() {
             Sticker Printing Price Tanzania
           </h1>
           <p className="text-silver-300 text-lg max-w-3xl mb-6">
-            From TSh 300 for 50 pieces. Custom shapes, die-cut, transparent options. Branding labels & packaging stickers with nationwide delivery.
+            From TSh 300 for 50 standard stickers. Custom shapes, die-cut and transparent options with nationwide delivery. For <Link className="underline" href="/products/packaging-labels">packaging labels</Link>: {PACKAGING_MOQ_MESSAGE}
           </p>
 
           <div className="flex flex-wrap gap-3">

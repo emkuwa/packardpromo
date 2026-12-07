@@ -1,5 +1,6 @@
 "use client";
 
+import { PACKAGING_MOQ, PACKAGING_MOQ_MESSAGE, isPackagingRequest } from "@/lib/packaging";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { services } from "@/lib/services";
@@ -8,6 +9,9 @@ import { corporateSiteUrl } from "@/lib/domains";
 
 export default function QuoteContent() {
   const [submitted, setSubmitted] = useState(false);
+  const [category, setCategory] = useState("");
+  const [description, setDescription] = useState("");
+  const packaging = category === "packaging-printing" || isPackagingRequest(description);
 
   return (
     <>
@@ -77,8 +81,8 @@ export default function QuoteContent() {
 
                   <div>
                     <label className="block text-white text-xs font-semibold mb-1.5">Service Category *</label>
-                    <select required className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-promo-500/50">
-                      <option className="bg-packard-900">Select a service category</option>
+                    <select required value={category} onChange={(e) => setCategory(e.target.value)} className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-promo-500/50">
+                      <option value="" className="bg-packard-900">Select a service category</option>
                       {services.map((s) => (
                         <option key={s.id} value={s.id} className="bg-packard-900">{s.title}</option>
                       ))}
@@ -88,13 +92,14 @@ export default function QuoteContent() {
 
                   <div>
                     <label className="block text-white text-xs font-semibold mb-1.5">Specific Product / Description</label>
-                    <input type="text" className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm placeholder-silver-500 focus:outline-none focus:border-promo-500/50" placeholder="e.g. Premium business cards, Foil-stamped" />
+                    <input type="text" className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm placeholder-silver-500 focus:outline-none focus:border-promo-500/50" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="e.g. Premium business cards, Foil-stamped" />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-white text-xs font-semibold mb-1.5">Quantity</label>
-                      <input type="text" className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm placeholder-silver-500 focus:outline-none focus:border-promo-500/50" placeholder="e.g. 500 units" />
+                      <input aria-label="Quantity" type={packaging ? "number" : "text"} min={packaging ? PACKAGING_MOQ : undefined} step={packaging ? 1 : undefined} required={packaging} className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm placeholder-silver-500 focus:outline-none focus:border-promo-500/50" placeholder={packaging ? "5000" : "e.g. 500 units"} />
+                      {packaging && <p className="mt-1 text-xs text-silver-300">{PACKAGING_MOQ_MESSAGE}</p>}
                     </div>
                     <div>
                       <label className="block text-white text-xs font-semibold mb-1.5">Deadline / Delivery Date</label>

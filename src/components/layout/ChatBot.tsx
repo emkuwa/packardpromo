@@ -1,5 +1,6 @@
 "use client";
 
+import { PACKAGING_MOQ_MESSAGE } from "@/lib/packaging";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -18,12 +19,12 @@ const initialMessages: Message[] = [
 ];
 
 const sampleReplies: { keywords: string[]; reply: string }[] = [
+  { keywords: ["packaging", "box", "carton", "mailer", "shopping bag", "paper bag", "product label"], reply: PACKAGING_MOQ_MESSAGE + " Tell us your format, quantity and delivery city for a quote." },
   { keywords: ["business card", "business cards", "visiting card"], reply: "Great! We print premium business cards starting at TZS 18,000 for 100 cards. Standard turnaround is 24 hours. Want a quote? Visit /quote or tell me quantity and finish (matte/gloss/foil)." },
   { keywords: ["banner", "pvc"], reply: "PVC banners from TZS 12,000 each. Heavy-duty 440gsm, hemmed with eyelets. Same-day to 3-day turnaround. For roll-ups we start at TZS 55,000." },
   { keywords: ["tshirt", "t-shirt", "shirt", "polo"], reply: "Branded T-shirts from TZS 8,500 each (25+ units). Screen print, embroidery, or DTF. Polos from TZS 14,000. Cotton, poly-cotton, or performance fabrics." },
   { keywords: ["sign", "signage", "signboard"], reply: "Shop signboards from TZS 180,000. ACP, acrylic, illuminated, 3D letters. Includes free site survey and design within Dar. Want to book a survey?" },
   { keywords: ["vehicle", "car", "van", "truck", "wrap", "branding"], reply: "Vehicle branding from TZS 350,000 (car) and TZS 1.2M+ (truck). Premium 3M vinyl, 5–7 year outdoor durability. We come to you for fleets of 5+." },
-  { keywords: ["packaging", "box", "carton"], reply: "Custom packaging from TZS 250/unit (1,000+ qty). Food, cosmetic, pharmaceutical, retail — all FDA/TBS compliant options. Need a dieline? Our design team can create it." },
   { keywords: ["mug", "cap", "pen", "diary", "bottle", "promo", "merch", "merchandise"], reply: "Promotional merchandise — mugs (TZS 4,500), caps (TZS 6,500), pens (TZS 950), diaries (TZS 6,500), bottles (TZS 5,500). MOQ 25–100 units. Bulk discounts available." },
   { keywords: ["wedding", "event", "church", "school"], reply: "We handle wedding/event printing, school branding, and church materials. Programs, banners, branded gifts, signage. Tell me the event type and I'll recommend a package." },
   { keywords: ["price", "cost", "how much", "quote"], reply: "For instant estimates, try our AI Quote Generator at /quote. Or share: product + quantity + size + delivery city, and I'll give you a ballpark." },
