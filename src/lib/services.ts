@@ -1,3 +1,4 @@
+import { PACKAGING_MOQ, PACKAGING_MOQ_MESSAGE } from "@/lib/packaging";
 import type { Service } from "@/types";
 
 export const services: Service[] = [
@@ -509,7 +510,7 @@ export const services: Service[] = [
     title: "Packaging Printing",
     image: "/images/packard-2026/custom-retail-packaging-tanzania.webp",
     shortDescription:
-      "Custom product packaging, food-grade, retail boxes, labels and gift packaging.",
+      "Custom product packaging, food-grade, retail boxes, labels and gift packaging. " + PACKAGING_MOQ_MESSAGE,
     description:
       "Full-service packaging — from structural design and dieline creation to offset and digital printing, finishing (foil, emboss, spot UV) and full assembly. Food-safe inks, FSC-certified board, and ECO-friendly options available.",
     hero: "Packaging that sells before the product does.",
@@ -534,7 +535,7 @@ export const services: Service[] = [
         description: "Custom-printed folding cartons for retail, food, cosmetics and consumer goods. Litho-laminated or digital print.",
         image: "/images/packard-2026/custom-retail-packaging-tanzania.webp",
         startingPrice: 250,
-        minQty: 1000,
+        minQty: PACKAGING_MOQ,
         leadTime: "10–14 business days",
         sizes: ["Custom (dieline required)", "Standard sizes available"],
         materials: ["SBS (Solid Bleached Sulfate)", "CCNB (Clay-Coated News Back)", "FSC-certified board", "Recycled board"],
@@ -548,7 +549,7 @@ export const services: Service[] = [
         description: "End-to-end custom product packaging — dieline, print, finish. Retail-ready boxes that sell before the product does.",
         image: "/images/packard-2026/custom-retail-packaging-tanzania.webp",
         startingPrice: 320,
-        minQty: 1000,
+        minQty: PACKAGING_MOQ,
         leadTime: "10–14 business days",
         sizes: ["Custom (dieline required)"],
         materials: ["SBS Board", "FSC-certified", "Recycled", "Metallic paper"],
@@ -562,7 +563,7 @@ export const services: Service[] = [
         description: "Food-safe packaging for bakeries, restaurants, takeaway, tea, coffee, spices, snacks and confectionery.",
         image: "/images/packard-2026/custom-food-packaging-printing-tanzania.webp",
         startingPrice: 180,
-        minQty: 1000,
+        minQty: PACKAGING_MOQ,
         leadTime: "10–14 business days",
         sizes: ["Custom", "Standard pizza boxes", "Burger boxes", "Cup sleeves", "Paper bags"],
         materials: ["Food-grade kraft", "PE-coated board", "Compostable PLA lining", "Grease-proof paper"],
@@ -576,7 +577,7 @@ export const services: Service[] = [
         description: "Shelf-ready retail packaging — counter display units, shelf-ready trays, gift packs and blister cards.",
         image: "/images/packard-2026/custom-retail-packaging-tanzania.webp",
         startingPrice: 320,
-        minQty: 500,
+        minQty: PACKAGING_MOQ,
         leadTime: "10–18 business days",
         sizes: ["Custom", "Standard retail sizes"],
         materials: ["Corrugated (E-flute, B-flute)", "Folding boxboard", "Display board"],
@@ -590,7 +591,7 @@ export const services: Service[] = [
         description: "Magnetic closure rigid gift boxes, drawer boxes, lift-off lid boxes for corporate gifting and luxury retail.",
         image: "/images/packard-2026/luxury-gift-box-packaging-tanzania.webp",
         startingPrice: 1800,
-        minQty: 100,
+        minQty: PACKAGING_MOQ,
         leadTime: "14–21 business days",
         sizes: ["Custom sizes"],
         materials: ["Rigid grayboard", "Pearl paper wrap", "Velvet-touch laminate", "Leather-look paper"],
@@ -604,7 +605,7 @@ export const services: Service[] = [
         description: "Paper, non-woven, canvas shopping bags. Full color print with your brand identity.",
         image: "/images/packard-2026/custom-paper-shopping-bags-tanzania.webp",
         startingPrice: 2500,
-        minQty: 100,
+        minQty: PACKAGING_MOQ,
         leadTime: "10–14 business days",
         sizes: ["Small", "Medium", "Large", "Custom"],
         materials: ["Kraft paper", "Art card", "Non-woven PP", "Canvas"],
@@ -618,7 +619,7 @@ export const services: Service[] = [
         description: "Custom packaging labels in sheet or roll format. Food-safe options for product packaging.",
         image: "/images/packard-2026/custom-stickers-labels-printing-tanzania.webp",
         startingPrice: 180,
-        minQty: 1000,
+        minQty: PACKAGING_MOQ,
         leadTime: "7–10 business days",
         sizes: ["Custom shapes", "Standard sizes", "Sheet (A4/A5)", "Roll (any length)"],
         materials: ["White vinyl", "Transparent", "Kraft", "Foil"],
@@ -637,7 +638,7 @@ export const services: Service[] = [
       },
       {
         q: "What's the minimum order for custom packaging?",
-        a: "For offset-printed folding cartons the minimum is typically 1,000 units. For digital packaging (premium runs, samples) we can produce from 100 units.",
+        a: PACKAGING_MOQ_MESSAGE,
       },
       {
         q: "Can you do sustainable / eco packaging?",
@@ -1494,7 +1495,7 @@ export const services: Service[] = [
         id: "packaging-design",
         slug: "packaging-design",
         name: "Packaging Design",
-        description: "Custom packaging design from dieline to print-ready artwork. 3D mockups included.",
+        description: "Design-only service: dielines, print-ready artwork and 3D mockups. Physical production orders start at 5,000 pcs.",
         image: "/images/packard-2026/custom-retail-packaging-tanzania.webp",
         startingPrice: 450000,
         minQty: 1,

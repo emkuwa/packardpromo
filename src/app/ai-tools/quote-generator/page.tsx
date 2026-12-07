@@ -1,5 +1,6 @@
 "use client";
 
+import { PACKAGING_MOQ, PACKAGING_MOQ_LABEL, PACKAGING_MOQ_MESSAGE, isPackagingRequest, packagingQuantity } from "@/lib/packaging";
 import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useState, useRef, useEffect } from "react";
@@ -18,8 +19,15 @@ interface QuoteResult {
   productSlug: string;
 }
 
-function generateQuote(input: string): QuoteResult {
+function generateQuote(input: string): QuoteResult | null {
   const lower = input.toLowerCase();
+
+  if (isPackagingRequest(lower)) {
+    const qty = packagingQuantity(lower) ?? PACKAGING_MOQ;
+    if (qty < PACKAGING_MOQ) return null;
+    const price = qty <= PACKAGING_MOQ ? 280 * qty : Math.round(qty * 220);
+    return { product: "Custom Packaging", image: appImages.packaging, details: `${qty.toLocaleString("en-US")} pcs (min. ${PACKAGING_MOQ_LABEL}) · Food-safe inks · FDA/TBS compliant\nCustom dieline design included`, price: `TZS ${price.toLocaleString()}`, turnaround: "10–18 working days", delivery: "Tanzania-wide", productSlug: "folding-cartons" };
+  }
 
   if (lower.includes("business card") || lower.includes("visiting card")) {
     const qtyMatch = lower.match(/(\d+)/);
@@ -53,12 +61,6 @@ function generateQuote(input: string): QuoteResult {
   }
   if (lower.includes("vehicle") || lower.includes("car") || lower.includes("van") || lower.includes("wrap") || lower.includes("branding my")) {
     return { product: "Vehicle Branding", image: appImages.vehicle, details: "Full / Partial wrap · 3M cast vinyl\n5–7 year durability", price: "From TZS 350,000", turnaround: "2–4 working days", delivery: "On-site installation", productSlug: "car-branding" };
-  }
-  if (lower.includes("packaging") || lower.includes("box") || lower.includes("carton")) {
-    const qtyMatch = lower.match(/(\d+)/);
-    const qty = qtyMatch ? parseInt(qtyMatch[1]) : 1000;
-    const price = qty <= 1000 ? 350 * qty : qty <= 5000 ? 280 * qty : Math.round(qty * 220);
-    return { product: "Custom Packaging", image: appImages.packaging, details: `${qty} pcs · Food-safe inks · FDA/TBS compliant\nCustom dieline design included`, price: `TZS ${price.toLocaleString()}`, turnaround: "10–18 working days", delivery: "Tanzania-wide", productSlug: "folding-cartons" };
   }
   if (lower.includes("cap") || lower.includes("hat")) {
     const qtyMatch = lower.match(/(\d+)/);
@@ -111,7 +113,7 @@ export default function QuoteGeneratorPage() {
     setMessage("");
     setTimeout(() => {
       const quote = generateQuote(userText);
-      setChatMessages((prev) => [...prev, { from: "bot", text: `Here's your estimate for ${quote.product}:`, quote }]);
+      setChatMessages((prev) => [...prev, quote ? { from: "bot", text: `Here's your estimate for ${quote.product}:`, quote } : { from: "bot", text: PACKAGING_MOQ_MESSAGE }]);
     }, 600);
   };
 
@@ -120,7 +122,7 @@ export default function QuoteGeneratorPage() {
     setChatMessages((prev) => [...prev, { from: "user", text: prompt }]);
     setTimeout(() => {
       const quote = generateQuote(prompt);
-      setChatMessages((prev) => [...prev, { from: "bot", text: `Here's your estimate for ${quote.product}:`, quote }]);
+      setChatMessages((prev) => [...prev, quote ? { from: "bot", text: `Here's your estimate for ${quote.product}:`, quote } : { from: "bot", text: PACKAGING_MOQ_MESSAGE }]);
     }, 600);
   };
 
@@ -133,7 +135,7 @@ export default function QuoteGeneratorPage() {
       {chatMessages.map((msg, index) => msg.from === "user" ? (
         <div className="chat-row user" key={`msg-${index}`}><div>{msg.text}<small>{new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })} ✓✓</small></div></div>
       ) : (
-        <div className="chat-row bot quote-message" key={`msg-${index}`}><span>🤖</span><div><p>{msg.text}</p>{msg.quote && <article><Image src={msg.quote.image} alt={msg.quote.product} width={86} height={64} style={{ width: 86, height: 64 }}/><div><strong>{msg.quote.product}</strong><small>{msg.quote.details}</small><b>{msg.quote.price}</b></div></article>}<footer><span><AppIcon name="clock" className="size-3 shrink-0"/>{msg.quote?.turnaround || "3–5 working days"}</span><span><AppIcon name="truck" className="size-3 shrink-0"/>{msg.quote?.delivery || "Tanzania-wide delivery"}</span></footer>{msg.quote && <div className="quote-actions"><Link href={`/products/${msg.quote.productSlug}`}><AppIcon name="document" className="size-4 shrink-0"/>Add to Quote</Link><a href="https://wa.me/255658144421"><AppIcon name="whatsapp" className="size-4 shrink-0"/>Chat on WhatsApp</a></div>}</div></div>
+        <div className="chat-row bot quote-message" key={`msg-${index}`}><span>🤖</span><div><p>{msg.text}</p>{msg.quote && <article><Image src={msg.quote.image} alt={msg.quote.product} width={86} height={64} style={{ width: 86, height: 64 }}/><div><strong>{msg.quote.product}</strong><small>{msg.quote.details}</small><b>{msg.quote.price}</b></div></article>}{msg.quote && <footer><span><AppIcon name="clock" className="size-3 shrink-0"/>{msg.quote?.turnaround || "3–5 working days"}</span><span><AppIcon name="truck" className="size-3 shrink-0"/>{msg.quote?.delivery || "Tanzania-wide delivery"}</span></footer>}{msg.quote && <div className="quote-actions"><Link href={`/products/${msg.quote.productSlug}`}><AppIcon name="document" className="size-4 shrink-0"/>Add to Quote</Link><a href="https://wa.me/255658144421"><AppIcon name="whatsapp" className="size-4 shrink-0"/>Chat on WhatsApp</a></div>}</div></div>
       ))}
       <div className="chat-secondary"><button><AppIcon name="upload" className="size-4 shrink-0"/>Upload Artwork</button><button onClick={() => setChatMessages([])}><AppIcon name="refresh" className="size-4 shrink-0"/>Start New Request</button></div>
     </section>

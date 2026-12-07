@@ -1,3 +1,4 @@
+import { PACKAGING_MOQ_LABEL } from "@/lib/packaging";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
@@ -101,7 +102,7 @@ export default function PricingPage() {
         name: "What is the cheapest printing product at Packard Promo?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "NCR Receipt Books start at TZS 180 per book (minimum 1,000 books). Packaging Labels start at TZS 180 per label (minimum 1,000). Branded Pens start at TZS 950 each (minimum 100). Key Holders from TZS 1,800 (minimum 100). These are the most affordable products in the Packard Promo catalog of 82+ items.",
+          text: "NCR Receipt Books start at TZS 180 per book (minimum 1,000 books). Packaging Labels start at TZS 180 per label (minimum " + PACKAGING_MOQ_LABEL + "). Branded Pens start at TZS 950 each (minimum 100). Key Holders from TZS 1,800 (minimum 100). These are the most affordable products in the Packard Promo catalog of 82+ items.",
         },
       },
       {

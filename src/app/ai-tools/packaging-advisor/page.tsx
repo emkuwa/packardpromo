@@ -1,5 +1,6 @@
 "use client";
 
+import { PACKAGING_MOQ, PACKAGING_MOQ_LABEL, PACKAGING_MOQ_MESSAGE } from "@/lib/packaging";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -24,10 +25,9 @@ const productTypes = [
 ];
 
 const volumes = [
-  { id: "small", label: "Up to 1,000 / month", min: 100, max: 1000 },
-  { id: "medium", label: "1,000 – 10,000 / month", min: 1000, max: 10000 },
-  { id: "large", label: "10,000 – 100,000 / month", min: 10000, max: 100000 },
-  { id: "xl", label: "100,000+ / month", min: 100000, max: 1000000 },
+  { id: "medium", label: "5,000–9,999 pcs per order", min: PACKAGING_MOQ, max: 9999 },
+  { id: "large", label: "10,000–99,999 pcs per order", min: 10000, max: 100000 },
+  { id: "xl", label: "100,000+ pcs per order", min: 100000, max: 1000000 },
 ];
 
 const budgets = [
@@ -59,7 +59,7 @@ function recommend(industry: string, productType: string, volume: string, budget
       material: productType === "liquid" ? "PE/PET bottle, BOPP label" : "Food-grade SBS / kraft with food-safe lining",
       finish: b.id === "premium" ? "Soft-touch laminate + gold foil" : b.id === "high" ? "Matte laminate + spot UV" : "Matte or gloss lamination",
       print: v.max > 10000 ? "Offset CMYK + spot color" : "Digital CMYK",
-      minOrder: v.max > 10000 ? "5,000 units" : "1,000 units",
+      minOrder: PACKAGING_MOQ_LABEL,
       leadTime: "10–18 business days",
       estimatedCost: `TZS ${(b.range[0] * 0.8).toFixed(0)} – TZS ${(b.range[1] * 1.2).toFixed(0)} per unit`,
       notes: "Food-safe inks (low migration, FDA/EU compliant). TMDA / TBS compliant options. We can produce food-grade dieline, structural mockup, and shelf-ready shippers. Consider compostable PLA for eco positioning.",
@@ -72,7 +72,7 @@ function recommend(industry: string, productType: string, volume: string, budget
       material: b.id === "premium" ? "Rigid grayboard wrapped in pearl / soft-touch paper" : "Premium SBS (350gsm+) with lamination",
       finish: b.id === "premium" ? "Soft-touch laminate + gold foil + emboss + flocked interior" : "Matte laminate + spot UV + foil logo",
       print: "Offset CMYK + spot Pantone colors",
-      minOrder: b.id === "premium" ? "500 units" : "1,000 units",
+      minOrder: PACKAGING_MOQ_LABEL,
       leadTime: "14–21 business days",
       estimatedCost: `TZS ${(b.range[0] * 0.9).toFixed(0)} – TZS ${(b.range[1] * 1.3).toFixed(0)} per unit`,
       notes: "Cosmetics need shelf presence — we recommend foil + spot UV. We can produce 3D mockups before production. Compatible with bottles, jars and tubes. Premium rigid boxes typically have 30–50% perceived value uplift over standard folding cartons.",
@@ -85,7 +85,7 @@ function recommend(industry: string, productType: string, volume: string, budget
       material: "Pharmaceutical-grade SBS / FBB with tamper-evident board",
       finish: "Matte or gloss lamination, optional UV varnish",
       print: "Offset CMYK + spot color + variable data (batch, expiry, barcode)",
-      minOrder: "1,000 units",
+      minOrder: PACKAGING_MOQ_LABEL,
       leadTime: "14–21 business days",
       estimatedCost: `TZS ${(b.range[0] * 0.7).toFixed(0)} – TZS ${(b.range[1] * 1.1).toFixed(0)} per unit`,
       notes: "TMDA-compliant. We handle variable data printing (batch numbers, expiry dates, barcodes). Braille options available. Compatible with blister packs, bottles, and tubes. We work with your regulatory team to ensure all required information is included.",
@@ -98,7 +98,7 @@ function recommend(industry: string, productType: string, volume: string, budget
       material: productType === "fragile" ? "E-flute corrugated + molded pulp insert" : "SBS / CCNB / kraft with optional lamination",
       finish: b.id === "premium" ? "Soft-touch + foil + spot UV" : "Matte or gloss lamination",
       print: v.max > 5000 ? "Offset CMYK + spot color" : "Digital CMYK",
-      minOrder: v.max > 5000 ? "2,000 units" : "500 units",
+      minOrder: PACKAGING_MOQ_LABEL,
       leadTime: "10–18 business days",
       estimatedCost: `TZS ${(b.range[0] * 0.8).toFixed(0)} – TZS ${(b.range[1] * 1.2).toFixed(0)} per unit`,
       notes: "Shelf-ready packaging with tear-strip open. Hangtags, belly bands, and stickers can be added. For apparel, we also do branded tissue paper, stickers, and mailer boxes.",
@@ -111,7 +111,7 @@ function recommend(industry: string, productType: string, volume: string, budget
       material: b.id === "premium" ? "Rigid board wrapped in soft-touch paper" : "Premium SBS (350gsm)",
       finish: b.id === "premium" ? "Soft-touch + spot UV + foil + custom foam insert" : "Matte laminate + spot UV",
       print: "Offset CMYK + spot color",
-      minOrder: "500 units",
+      minOrder: PACKAGING_MOQ_LABEL,
       leadTime: "14–21 business days",
       estimatedCost: `TZS ${(b.range[0] * 0.9).toFixed(0)} – TZS ${(b.range[1] * 1.4).toFixed(0)} per unit`,
       notes: "Tech packaging needs protection + premium feel. Custom foam inserts (EVA, PE, pulp) protect your product. We can also produce user manuals, warranty cards, and branded stickers.",
@@ -124,7 +124,7 @@ function recommend(industry: string, productType: string, volume: string, budget
       material: "Rigid grayboard wrapped in art paper, leather-look or velvet",
       finish: "Gold/silver foil + ribbon pull + custom foam or card insert",
       print: "Offset CMYK + spot Pantone + foil stamping",
-      minOrder: "100 units",
+      minOrder: PACKAGING_MOQ_LABEL,
       leadTime: "14–21 business days",
       estimatedCost: `TZS ${(b.range[0] * 0.9).toFixed(0)} – TZS ${(b.range[1] * 1.5).toFixed(0)} per unit`,
       notes: "Magnetic closure and drawer box formats add real perceived value. Add custom foam inserts, ribbon pulls, or flocked interiors. Perfect for VIP gifts, year-end corporate gifts, and luxury retail.",
@@ -137,7 +137,7 @@ function recommend(industry: string, productType: string, volume: string, budget
       material: "B-flute or E-flute corrugated + BOPP/PE label",
       finish: "Matte lamination, optional UV varnish on labels",
       print: "Offset CMYK + spot color",
-      minOrder: "500 units",
+      minOrder: PACKAGING_MOQ_LABEL,
       leadTime: "10–18 business days",
       estimatedCost: `TZS ${(b.range[0] * 0.7).toFixed(0)} – TZS ${(b.range[1] * 1.0).toFixed(0)} per unit`,
       notes: "Industrial packaging prioritizes durability and cost. We can add custom partitions, edge protectors, and stackable designs. Labels can be weatherproof and barcode-ready.",
@@ -149,7 +149,7 @@ function recommend(industry: string, productType: string, volume: string, budget
     material: "Material based on your product and budget",
     finish: "Matte / gloss / soft-touch / foil options",
     print: "Offset or digital based on volume",
-    minOrder: "1,000 units typical",
+    minOrder: PACKAGING_MOQ_LABEL,
     leadTime: "10–18 business days",
     estimatedCost: "TZS 250 – 5,000 per unit",
     notes: "Tell us more about your product and we'll recommend the most cost-effective, high-impact packaging solution.",
@@ -197,7 +197,7 @@ export default function PackagingAdvisorPage() {
             Find the <span className="text-gradient" style={{ backgroundImage: "linear-gradient(135deg, #f1d488 0%, #e0bd6a 50%, #a87e2a 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Perfect Packaging</span> in 4 Quick Questions
           </h1>
           <p className="text-silver-400 text-base md:text-lg mt-5 max-w-2xl leading-relaxed">
-            Answer 4 questions about your industry, product, volume and budget — our AI will recommend the right packaging format, material, finish and print method.
+            Answer 4 questions about your industry, product, volume and budget — our AI will recommend the right packaging format, material, finish and print method. {PACKAGING_MOQ_MESSAGE}
           </p>
         </div>
       </section>

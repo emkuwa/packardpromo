@@ -1,3 +1,4 @@
+import { PACKAGING_MOQ } from "@/lib/packaging";
 export type ProductCategory =
   | "Business Cards"
   | "Printing Services"
@@ -268,7 +269,7 @@ export const productCatalog: CatalogProduct[] = [
     image: "/images/packard-2026/custom-paper-shopping-bags-tanzania.webp",
     category: "Packaging",
     startingPrice: 2500,
-    minQty: 100,
+    minQty: PACKAGING_MOQ,
     description: "Paper, non-woven, canvas shopping bags. Full color print with your brand.",
     serviceSlug: "packaging-printing",
   },
@@ -808,7 +809,7 @@ export const productCatalog: CatalogProduct[] = [
     image: "/images/packard-2026/custom-retail-packaging-tanzania.webp",
     category: "Packaging",
     startingPrice: 250,
-    minQty: 1000,
+    minQty: PACKAGING_MOQ,
     description: "Folding cartons, rigid gift boxes, mailer boxes. Custom dielines.",
     serviceSlug: "packaging-printing",
   },
@@ -818,7 +819,7 @@ export const productCatalog: CatalogProduct[] = [
     image: "/images/packard-2026/custom-retail-packaging-tanzania.webp",
     category: "Packaging",
     startingPrice: 320,
-    minQty: 1000,
+    minQty: PACKAGING_MOQ,
     description: "Custom retail packaging with full color print and finishing.",
     serviceSlug: "packaging-printing",
   },
@@ -828,7 +829,7 @@ export const productCatalog: CatalogProduct[] = [
     image: "/images/packard-2026/custom-stickers-labels-printing-tanzania.webp",
     category: "Packaging",
     startingPrice: 180,
-    minQty: 1000,
+    minQty: PACKAGING_MOQ,
     description: "Custom packaging labels. Sheet or roll format. Food-safe options.",
     serviceSlug: "packaging-printing",
   },

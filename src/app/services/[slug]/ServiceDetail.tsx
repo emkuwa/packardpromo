@@ -1,5 +1,6 @@
 "use client";
 
+import { PACKAGING_MOQ, PACKAGING_MOQ_MESSAGE } from "@/lib/packaging";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useState } from "react";
@@ -227,6 +228,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
 
 function QuoteModal({ service, onClose }: { service: Service; onClose: () => void }) {
   const [submitted, setSubmitted] = useState(false);
+  const packaging = service.slug === "packaging-printing";
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-packard-950/80 backdrop-blur-sm" onClick={onClose}>
       <motion.div
@@ -258,7 +260,8 @@ function QuoteModal({ service, onClose }: { service: Service; onClose: () => voi
                 ))}
                 <option className="bg-packard-900">Other / Not sure</option>
               </select>
-              <input type="text" placeholder="Approximate quantity" className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm placeholder-silver-500 focus:outline-none focus:border-promo-500/50" />
+              {packaging && <p className="text-sm text-silver-300">{PACKAGING_MOQ_MESSAGE}</p>}
+              <input aria-label="Quantity" type={packaging ? "number" : "text"} required={packaging} min={packaging ? PACKAGING_MOQ : undefined} step={packaging ? 1 : undefined} placeholder={packaging ? "5000" : "Approximate quantity"} className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm placeholder-silver-500 focus:outline-none focus:border-promo-500/50" />
               <textarea placeholder="Tell us about your project, timeline, any specific requirements..." rows={3} className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm placeholder-silver-500 focus:outline-none focus:border-promo-500/50 resize-none" />
               <button type="submit" className="w-full px-6 py-4 rounded-xl bg-gradient-to-r from-promo-500 to-promo-400 text-white font-bold text-sm hover:from-promo-400">
                 Send Inquiry →

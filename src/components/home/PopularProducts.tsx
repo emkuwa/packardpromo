@@ -1,5 +1,6 @@
 "use client";
 
+import { PACKAGING_MOQ } from "@/lib/packaging";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import SectionHeading from "@/components/shared/SectionHeading";
@@ -26,7 +27,7 @@ const featured: FeaturedProduct[] = [
   { slug: "polo-shirts", name: "Branded Polos", category: "Promo", image: "/images/packard-2026/custom-embroidered-polo-shirts-tanzania.webp", price: 14000, minQty: 25, serviceSlug: "promotional-products", serviceTitle: "Promotional Products" },
   { slug: "mugs", name: "Branded Mugs", category: "Promo", image: "/images/coffee mug.jpg", price: 4500, minQty: 25, serviceSlug: "promotional-products", serviceTitle: "Promotional Products" },
   { slug: "car-branding", name: "Vehicle Wraps", category: "Vehicle", image: "/images/vehicle branding.jpg", price: 350000, minQty: 1, serviceSlug: "vehicle-branding", serviceTitle: "Vehicle Branding" },
-  { slug: "folding-cartons", name: "Folding Cartons", category: "Packaging", image: "/images/packaging.jpg", price: 250, minQty: 1000, serviceSlug: "packaging-printing", serviceTitle: "Packaging" },
+  { slug: "folding-cartons", name: "Folding Cartons", category: "Packaging", image: "/images/packaging.jpg", price: 250, minQty: PACKAGING_MOQ, serviceSlug: "packaging-printing", serviceTitle: "Packaging" },
   { slug: "diaries", name: "Branded Diaries", category: "Promo", image: "/images/executive diary.jpg", price: 12500, minQty: 50, serviceSlug: "promotional-products", serviceTitle: "Promotional Products" },
 ];
 

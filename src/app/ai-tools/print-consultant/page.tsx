@@ -1,5 +1,6 @@
 "use client";
 
+import { PACKAGING_MOQ, PACKAGING_MOQ_MESSAGE, isPackagingRequest, packagingQuantity } from "@/lib/packaging";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -29,6 +30,19 @@ interface Recommendation {
 
 function analyze(prompt: string): Recommendation {
   const p = prompt.toLowerCase();
+
+  if (isPackagingRequest(p)) {
+    const productionQty = Math.max(PACKAGING_MOQ, packagingQuantity(p) ?? PACKAGING_MOQ);
+    return {
+      product: "Custom Product Packaging",
+      type: p.includes("food") ? "Food-grade folding cartons (TBS compliant)" : p.includes("cosmetic") || p.includes("skincare") ? "Premium rigid boxes with foil stamping" : "Standard folding cartons (SBS or CCNB)",
+      branding: "Offset print CMYK + spot colors, lamination, foil & embossing options",
+      quantity: productionQty,
+      priceRange: "TZS 180 – TZS 1,800 per unit (depending on format and finish)",
+      notes: PACKAGING_MOQ_MESSAGE + " The recommended quantity meets the production minimum. Lead time 10–18 days.",
+      whatsappText: `Hi Packard Promo, I need a quote for ${productionQty.toLocaleString("en-US")} pcs of custom packaging. Please share your packaging options.`,
+    };
+  }
 
   if (p.includes("polo")) {
     const qtyMatch = p.match(/(\d+)\s*(?:branded|piece|pcs|units)?\s*polo/);
@@ -102,17 +116,6 @@ function analyze(prompt: string): Recommendation {
       priceRange: `TZS ${(qty * 1500).toLocaleString()} – TZS ${(qty * 4500).toLocaleString()}`,
       notes: "Includes main invite + RSVP card + envelope. Bilingual (English + Swahili) available. Lead time 7–14 days. Free design consultation.",
       whatsappText: `Hi Packard Promo, I'd like wedding invitations for ${qty} guests. Please share your wedding package.`,
-    };
-  }
-  if (p.includes("packaging") || p.includes("box") || p.includes("carton")) {
-    return {
-      product: "Custom Product Packaging",
-      type: p.includes("food") ? "Food-grade folding cartons (TBS compliant)" : p.includes("cosmetic") || p.includes("skincare") ? "Premium rigid boxes with foil stamping" : "Standard folding cartons (SBS or CCNB)",
-      branding: "Offset print CMYK + spot colors, lamination, foil & embossing options",
-      quantity: 1000,
-      priceRange: "TZS 180 – TZS 1,800 per unit (depending on format and finish)",
-      notes: "Free dieline design. Food-safe inks for food packaging. Lead time 10–18 days. Sample run available at 100 units.",
-      whatsappText: `Hi Packard Promo, I need custom packaging. Please share your packaging options.`,
     };
   }
   if (p.includes("school") || p.includes("uniform") || p.includes("student")) {
